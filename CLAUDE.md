@@ -94,3 +94,11 @@ datos reales de Supabase (URL en `docs/ENTORNOS.md`). Pendiente: el usuario debe
 actualizar el método de pago del workspace de Render (banner "Payment failed") — hasta
 entonces el backend puede caerse y volver de forma intermitente. No asumir que el
 portal responde de forma sostenida sin revisar `docs/ENTORNOS.md` primero.
+
+El panel (`/admin`) ya no es 100% edición de JSON crudo: "Directorio de ayuda" y
+"Cuentas y voces" (las dos claves con nombres de organizaciones y datos de cuentas
+reales) se editan con formularios propios desde el 14 de agosto. Las otras 5 claves
+siguen en JSON. Si algo dinámico deja de verse en el portal público sin que el código
+haya cambiado, revisar primero `ALLOWED_ORIGINS` en Render (con `curl -H "Origin: ..."`,
+no `curl` simple) y si el commit relevante realmente llegó a `origin/diseno-visual` —
+ver `docs/HANDOFF-AGENTES.md` para el detalle de ambos casos ya encontrados una vez.

@@ -92,7 +92,19 @@ sitio.
 ## Qué NO existe todavía (a propósito)
 
 Conexión real a la API de Claude desde los prompts de curaduría, autenticación
-individual en el panel (es una sola contraseña de equipo), despliegue en Render (los
-dos servicios corren solo localmente hasta ahora), red de corresponsales, vista por
-barrio, buscador de IA público — ver `Buenaventura SE LEVANTA - Documento de
-Concepto.md` para el razonamiento completo detrás de qué quedó fuera de alcance.
+individual en el panel (es una sola contraseña de equipo), edición con formularios
+para las 5 claves de "Archivos de contenido" que aún son JSON crudo (solo
+`directorio-ayuda` y `cuentas-y-voces` ya tienen formulario), red de corresponsales,
+vista por barrio, buscador de IA público — ver `Buenaventura SE LEVANTA - Documento
+de Concepto.md` para el razonamiento completo detrás de qué quedó fuera de alcance.
+
+Nota: backend y frontend **sí están desplegados en Render** desde el 14 de agosto de
+2026 (ver `docs/ENTORNOS.md` para las URL y el estado de disponibilidad actual) — no
+asumir que solo corren localmente.
+
+## Si sos nuevo en el proyecto
+
+Este documento es la referencia técnica archivo por archivo. Si te estás
+incorporando al equipo, empieza por `docs/EMPEZAR-AQUI.md` — tiene el contexto
+completo (por qué existe el proyecto, cómo levantarlo en tu máquina, errores ya
+encontrados) y te trae de vuelta aquí para el detalle de código.

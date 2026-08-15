@@ -30,8 +30,12 @@ zona exclusiva de Claude (panel interno, con su propio CSS/JS aislado).
   `fecha_publicado`. El equipo las carga desde `/admin/` (pestaña "Publicaciones") —
   sube el archivo real o pega un enlace externo, con vista previa antes de publicar.
 
-- **Panel de administración** (`/admin/`) — el equipo de Kobia edita cifras/contactos/
-  directorio de ayuda sin tocar JSON a mano, y publica flyers/video reales.
+- **Panel de administración** (`/admin/`) — el equipo de Kobia publica flyers/video
+  reales y boletines. Desde el 14 de agosto (noche), "Directorio de ayuda" y
+  "Cuentas y voces" también se editan con formularios reales (tarjetas con campos
+  propios, sin tocar JSON) — son las dos claves con nombres de organizaciones y
+  datos de cuentas reales. Las otras 5 claves (cifras, contactos, plataformas,
+  verificado/falso, cómo solicitar ayuda) siguen en JSON crudo por ahora.
 
 ### Pendiente de construir — le corresponde al agente de diseño
 
@@ -119,6 +123,30 @@ zona exclusiva de Claude (panel interno, con su propio CSS/JS aislado).
 - Próxima sesión/agente: no dar por hecho que el portal público en
   `buenaventura-frontend.onrender.com` responde de forma sostenida sin antes
   revisar si se resolvió la facturación en `docs/ENTORNOS.md`.
+
+## Actualización Claude — 14 de agosto de 2026 (CORS en producción, deploy atrasado, panel)
+
+- **Bug de CORS en producción, encontrado y corregido**: `ALLOWED_ORIGINS` en el
+  backend de Render (`buenaventura-backend`) apuntaba al dominio viejo de ChatGPT
+  Sites en vez de `https://buenaventura-frontend.onrender.com` — bloqueaba
+  silenciosamente TODOS los datos dinámicos del sitio público (no solo publicaciones
+  nuevas). El usuario lo corrigió en el dashboard de Render. Si algo dinámico no
+  aparece en el portal público, probar primero con
+  `curl -H "Origin: https://buenaventura-frontend.onrender.com" ...` antes de
+  sospechar del código — `curl` sin esa cabecera no lo detecta. Detalle en
+  `docs/ENTORNOS.md`.
+
+- **El frontend de Render llevaba tiempo desplegado con commits viejos** —
+  independiente del bug de CORS. Había commits locales (del agente de diseño) que
+  nunca se habían subido a GitHub, así que Render no tenía forma de construir con
+  ellos aunque el código ya existiera en el repo local. Se hizo `git push` de esos
+  commits (`9a6bc7f`, `87085b9`, `d7d3e1a`) más uno propio (`e88c41e`). **Si el
+  portal público no refleja un cambio reciente, revisar primero
+  `git log origin/diseno-visual..HEAD` antes de asumir que es un bug de código o de
+  Render** — puede que el trabajo simplemente no haya salido del repo local.
+
+- **Formularios reales en el panel** para `directorio-ayuda` y `cuentas-y-voces` —
+  ver el bullet actualizado arriba, en "Construido por Claude". Commit `e88c41e`.
 
 ## Cómo actualizar este archivo
 

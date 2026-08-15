@@ -1,5 +1,13 @@
 # Entrega técnica — Buenaventura SE LEVANTA
 
+> **DESACTUALIZADO — no usar como referencia del estado actual.** Este documento es
+> una foto de antes de la migración a Supabase y del despliegue en Render: todavía
+> describe `data/*.json` como fuente de datos, archivos guardados en
+> `public/img/...` y el repo "sin GitHub todavía". Nada de eso es cierto hoy — ver
+> `docs/EMPEZAR-AQUI.md` para la incorporación y `docs/MAPA-CODIGO.md` para el mapa
+> técnico vigente. Se conserva solo como historial de cómo era el proyecto en esa
+> etapa.
+
 Documento de estado para revisar compatibilidad antes de integrar el nuevo diseño.
 No se hicieron cambios de código para producir este documento — es una foto del
 estado real al momento de escribirlo.

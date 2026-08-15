@@ -17,6 +17,15 @@ al backend, en vez de depender de la plataforma "Sites" de origen. Ambos servici
 se crearon el 14 de agosto de 2026 vía Blueprint (`render.yaml` en la raíz del
 repo), workspace `KobiaSoluciones`, rama `diseno-visual`.
 
+## Versión de Node fijada (14 de agosto de 2026)
+
+`NODE_VERSION=24.18.1` en ambos servicios de `render.yaml` (`buenaventura-backend`
+y `buenaventura-frontend`), más `.nvmrc` en la raíz y en `frontend/` con el mismo
+valor. Antes ninguno de los dos fijaba versión (`package.json` solo pedía
+`>=18`/`>=18.18.0`), así que Render usaba el default del `runtime: node` del
+momento — con el riesgo de que ese default cambie entre despliegues sin aviso y
+diverja de lo que corre en desarrollo local.
+
 ## Estado: desplegado y funcional, pero NO confiable (14 de agosto de 2026)
 
 Confirmado en navegador (dos navegadores distintos, sin caché): el frontend
@@ -77,3 +86,20 @@ consola de un navegador real.
 mantener también el dominio viejo por alguna razón, separar con coma. Después
 de guardar, Render redespliega solo — confirmar con la misma prueba de
 `curl -H "Origin: ..."` que el header sí aparece antes de dar por cerrado.
+
+**Resuelto y confirmado** (14 de agosto, noche): el usuario corrigió la
+variable en Render; se confirmó con `curl -H "Origin: https://buenaventura-frontend.onrender.com"`
+que el header `access-control-allow-origin` ya aparece correctamente.
+
+## Segundo problema encontrado la misma noche: el frontend seguía sin mostrar datos reales
+
+Con el CORS ya arreglado, el frontend seguía mostrando contenido de ejemplo
+(no el real) en publicaciones, boletines y verificaciones — solo las cifras
+se veían en vivo. La causa no era de configuración de Render ni del código:
+había commits (del agente de diseño y trabajo sin comitear) que nunca
+llegaron a `origin/diseno-visual`, así que Render no tenía forma de
+construir con ellos. Se hizo `git push` de los commits pendientes
+(`9a6bc7f`, `87085b9`, `d7d3e1a`, más `e88c41e` propio). **Si el portal
+público no refleja un cambio de código, revisar primero
+`git log origin/diseno-visual..HEAD` en el repo local antes de sospechar de
+Render o de Supabase.**

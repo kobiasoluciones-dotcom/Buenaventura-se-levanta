@@ -59,6 +59,7 @@ cd frontend && npm test
 
 ## Documentación esencial
 
+- [`docs/EMPEZAR-AQUI.md`](./docs/EMPEZAR-AQUI.md): **empieza por aquí si te sumas al equipo** — contexto completo, cómo levantar el proyecto y errores ya encontrados.
 - [`AGENTS.md`](./AGENTS.md): instrucciones que debe seguir cualquier agente.
 - [`docs/HANDOFF-AGENTES.md`](./docs/HANDOFF-AGENTES.md): decisiones y estado de continuidad.
 - [`docs/INTEGRACION-DISENO-SUPABASE.md`](./docs/INTEGRACION-DISENO-SUPABASE.md): contrato entre capas.

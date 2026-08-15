@@ -80,9 +80,23 @@ el mismo trabajo debe incluir:
 - consumo y estado visual del frontend;
 - pruebas y actualización de este contrato.
 
-## Próximo paso de despliegue
+## Estado del despliegue (actualizado 14 de agosto de 2026, noche)
 
-Registrar la URL pública del backend en `docs/ENTORNOS.md`, configurar esa misma URL
-como `NEXT_PUBLIC_API_BASE_URL` del frontend y agregar el dominio público del portal
-a `ALLOWED_ORIGINS` del backend. Después se debe comprobar una operación completa:
-crear o editar desde `/admin`, leer desde `/api` y visualizar el cambio en el portal.
+Backend y frontend ya están desplegados en Render y comunicados correctamente
+(`NEXT_PUBLIC_API_BASE_URL` y `ALLOWED_ORIGINS` configurados con las URL reales,
+no localhost) — ver `docs/ENTORNOS.md` para las URL y el estado de disponibilidad
+actual (el workspace de Render tuvo facturación pendiente, puede seguir causando
+caídas intermitentes).
+
+Dos lecciones de esta ronda, para la próxima vez que "el portal no refleja un
+cambio":
+
+1. **Verificar `ALLOWED_ORIGINS` con un navegador real o `curl -H "Origin: ..."`**,
+   no con `curl` simple — un CORS mal configurado bloquea todo el contenido
+   dinámico sin que el backend devuelva ningún error visible en una petición sin
+   esa cabecera.
+2. **Verificar que el commit relevante esté en `origin/diseno-visual`**
+   (`git log origin/diseno-visual..HEAD`) — Render construye desde GitHub, no desde
+   el working directory local. En este repo trabajan dos agentes sobre el mismo
+   directorio local; es fácil que uno tenga commits (o cambios sin comitear) que
+   nunca llegaron a salir.
