@@ -48,3 +48,11 @@ frontend solo evita una pantalla vacía si el API está temporalmente fuera de l
 - Cualquier cambio de contrato debe conservar o actualizar simultáneamente:
   rutas del API, panel, migraciones de Supabase, tipos/normalizadores del frontend
   y documentación.
+
+<!-- KOBIA:DESARROLLO-GLOBAL:INICIO -->
+## Desarrollo con suscripciones — regla común
+
+Leer `D:/Documentos/KobiaSoluciones/POLITICAS_DESARROLLO_CORPORATIVAS.md`, §15. Consultar `CATALOGO_KOBIA.md` antes de crear recursos; operación bajo demanda en `DESARROLLO_SUSCRIPCIONES.md` del mismo directorio. Mantener las instrucciones, pruebas obligatorias y zonas de riesgo propias de este proyecto.
+
+Contexto breve y detalle por módulos; reutilizar mapas y evidencia válida. No repetir revisiones sin bloqueante concreto ni suites completas por rutina. Medir consumo observable, tiempo, reintentos y calidad antes de afirmar ahorro. El freno único es global en Claude Code; no bloquea herramientas de Codex o Antigravity. Estas reglas de desarrollo no cambian las API de la aplicación. No hacer commit, push ni despliegue sin instrucción.
+<!-- KOBIA:DESARROLLO-GLOBAL:FIN -->
