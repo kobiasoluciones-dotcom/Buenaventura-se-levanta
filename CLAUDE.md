@@ -102,3 +102,39 @@ siguen en JSON. Si algo dinámico deja de verse en el portal público sin que el
 haya cambiado, revisar primero `ALLOWED_ORIGINS` en Render (con `curl -H "Origin: ..."`,
 no `curl` simple) y si el commit relevante realmente llegó a `origin/diseno-visual` —
 ver `docs/HANDOFF-AGENTES.md` para el detalle de ambos casos ya encontrados una vez.
+
+## Sistema de Diseño y Dirección Visual
+
+Todo trabajo que cree, modifique, audite o corrija UI/UX del frontend debe utilizar
+obligatoriamente la skill `buenaventura-visual-designing`
+(`.claude/skills/buenaventura-visual-designing/SKILL.md`).
+
+- Antes de modificar una sección visual, leer
+  `.claude/skills/buenaventura-visual-designing/SKILL.md` y las referencias que esa
+  skill indique según el tipo de tarea.
+- El sistema de diseño y el Golden Master son la fuente de verdad visual del
+  proyecto.
+- La fidelidad visual no significa únicamente conservar colores, tipografías y
+  componentes. También exige conservar o elevar composición, narrativa, fotografía,
+  riqueza gráfica, identidad territorial, ritmo, Lectura Cero y Reconocimiento
+  Visual.
+- Está prohibido simplificar una solución artística convirtiéndola en grandes
+  bloques de texto, grids repetitivos de cards o títulos sobredimensionados
+  únicamente porque sean más fáciles de implementar.
+- Las imágenes narrativas deben ser reconocibles en el primer vistazo. La
+  legibilidad del texto debe resolverse preferentemente mediante composición, crop,
+  posición, espacio negativo y gradientes localizados, antes de reducir fuertemente
+  la visibilidad de la imagen.
+- Antes de implementar una nueva sección, debe definirse qué debe comprender
+  visualmente el usuario sin leer el texto, cuál es su protagonista visual y qué
+  familia compositiva del sistema utilizará.
+- Las secciones clasificadas GOLDEN-A deben preservarse. Las GOLDEN-B solo deben
+  recibir mejoras quirúrgicas. Las soluciones REJECTED no pueden utilizarse como
+  precedente.
+- Una modificación que compile y funcione técnicamente puede seguir siendo una
+  regresión visual. Toda intervención visual debe superar el `QUALITY-GATE.md`
+  incluido en la skill.
+
+Estas reglas visuales complementan las reglas técnicas existentes de este documento;
+nunca autorizan romper contratos de API, datos dinámicos, Supabase, panel
+administrativo, niveles de confianza, pruebas o despliegue.

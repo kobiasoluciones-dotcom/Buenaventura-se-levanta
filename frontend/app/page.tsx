@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 type HelpType = "acopio" | "ofrece" | "necesita" | "salud";
 type HelpItem = { id: string; type: HelpType; eyebrow: string; title: string; place: string; image: string | null; mediaType?: "imagen" | "video"; verified: boolean; detail: string; href?: string | null };
-type SolidarityIconName = "heart" | "hands" | "union" | "box" | "care" | "spark" | "check" | "link";
+type SolidarityIconName = "heart" | "hands" | "union" | "box" | "care" | "spark" | "check" | "link" | "map" | "radar";
 type PublicationSection = "ofrecimientos" | "puntos-acopio" | "necesidades" | "salud" | "registro-visual" | "noticias";
 type Publication = { id: string; seccion: PublicationSection; titulo: string; descripcion?: string | null; nivel_confianza: string; archivo?: string | null; tipo_archivo?: "imagen" | "video" | null; url_externa?: string | null; fecha_publicado: string };
 type OfficialFigures = { buenaventura: { fecha_corte: string; fuente: string; afectados: number; viviendas_destruidas: { total: number }; viviendas_averiadas: { total: number }; lesionados: number; fallecidos: number }; sismo_principal: { magnitud: number; fecha?: string; hora_local?: string; epicentro?: string; fuente?: string }; replicas_relevantes?: { fecha: string; hora_local?: string; magnitud: number; ubicacion?: string; fuente?: string }[]; toque_de_queda?: { estado: string; horario?: string; ultimo_decreto_fecha?: string; excepciones?: string[]; fuente?: string; nota?: string } };
@@ -65,7 +65,17 @@ function SolidarityIcon({ name, className = "" }: { name: SolidarityIconName; cl
     {name === "spark" && <><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" /><circle cx="12" cy="12" r="3.2" /></>}
     {name === "check" && <><path d="M6 3.5h9.2L19 7.3V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" /><path d="M15.2 3.5v3.8H19" /><path d="m8.3 13.2 2.3 2.3 5-5" /></>}
     {name === "link" && <><path d="M10 14 14 10" /><path d="M8.3 15.7a3.2 3.2 0 0 1 0-4.5l2-2a3.2 3.2 0 0 1 4.5 0" /><path d="M15.7 8.3a3.2 3.2 0 0 1 0 4.5l-2 2a3.2 3.2 0 0 1-4.5 0" /></>}
+    {name === "map" && <><path d="M12 21.5s7.2-7.6 7.2-13a7.2 7.2 0 1 0-14.4 0c0 5.4 7.2 13 7.2 13Z" /><circle cx="12" cy="8.5" r="2.3" /></>}
+    {name === "radar" && <><circle cx="12" cy="18.2" r="1.5" /><path d="M8.6 14.6a4.8 4.8 0 0 1 6.8 0" /><path d="M5.4 11.4a9.2 9.2 0 0 1 13.2 0" /></>}
   </svg>;
+}
+
+function platformIcon(plataforma: Plataforma): SolidarityIconName {
+  const text = `${plataforma.nombre} ${plataforma.descripcion ?? ""}`.toLowerCase();
+  if (/mapa|ubicaci|geolocaliz|cartograf|punto de/.test(text)) return "map";
+  if (/alerta|monitore|tiempo real|s[ií]smic|actividad s|reporte en vivo/.test(text)) return "radar";
+  if (/registr|formulario|damnificad|alcald|goberna|gobierno|oficial|distrit|gesti[oó]n|tr[aá]mite|denuncia|censo/.test(text)) return "check";
+  return "link";
 }
 
 const fallbackHelpItems: HelpItem[] = [
@@ -377,10 +387,12 @@ export default function Home() {
       <section className="bulletins-section" id="boletines"><div className="shell section-title-row bulletin-title"><div><p className="section-index">09 — FUENTES OFICIALES</p><h2>Boletines para entender y actuar</h2></div><span className="update-clock">Contenido sincronizado con el panel</span></div><div className="shell bulletin-list">{displayedBulletins.map((bulletin, index) => <article key={bulletin.id}><span className="bulletin-number">{String(index + 1).padStart(2, "0")}</span><span className="bulletin-level">{bulletin.nivel_gobierno === "alcaldia" ? "Distrito" : bulletin.nivel_gobierno === "departamento" ? "Departamento" : "Nación"}</span><div><h3>{bulletin.titulo}</h3><p>{bulletin.entidad}{bulletin.descripcion ? ` · ${bulletin.descripcion}` : ""}</p></div><time>{formatDate(bulletin.fecha_del_boletin || bulletin.fecha_publicado)}</time><a className="circle-arrow" href={bulletin.archivo} target={bulletin.archivo.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={`Abrir boletín: ${bulletin.titulo}`}>↗</a></article>)}</div></section>
 
       <section className="plataformas-section" id="plataformas">
-        <div className="shell section-title-row"><div><p className="section-index">10 — PLATAFORMAS ÚTILES</p><h2>Otras herramientas<br />que ya existen.</h2></div></div>
+        <div className="shell section-title-row"><div><p className="section-index">10 — PLATAFORMAS ÚTILES</p><h2>Otras herramientas<br />que ya existen.</h2></div><p className="plataformas-lead">Cada símbolo indica qué puedes hacer ahí: ubicarte, seguir la actividad en vivo o iniciar un trámite oficial.</p></div>
         <div className="shell plataformas-columns">
-          <div className="plataformas-group"><h3>Ciudadanas</h3><div className="plataformas-list">{(plataformas?.ciudadanas ?? []).map((plataforma) => <a key={plataforma.nombre} href={plataforma.url} target="_blank" rel="noreferrer"><div><strong>{plataforma.nombre}</strong>{plataforma.descripcion && <small>{plataforma.descripcion}</small>}</div><i>↗</i></a>)}</div></div>
-          <div className="plataformas-group"><h3>Oficiales</h3><div className="plataformas-list">{(plataformas?.oficiales ?? []).map((plataforma) => <a key={plataforma.nombre} href={plataforma.url} target="_blank" rel="noreferrer"><div><strong>{plataforma.nombre}</strong>{plataforma.descripcion && <small>{plataforma.descripcion}</small>}</div><i>↗</i></a>)}</div></div>
+          <svg className="plataformas-route" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c20-7 57-7 94 0" /></svg>
+          <i className="plataformas-node plataformas-node-start" aria-hidden="true" /><i className="plataformas-node plataformas-node-end" aria-hidden="true" />
+          <div className="plataformas-group"><h3><SolidarityIcon name="union" /> Ciudadanas</h3><div className="plataformas-list">{(plataformas?.ciudadanas ?? []).map((plataforma) => <a key={plataforma.nombre} href={plataforma.url} target="_blank" rel="noreferrer"><i className="plataforma-icon"><SolidarityIcon name={platformIcon(plataforma)} /></i><div><strong>{plataforma.nombre}</strong>{plataforma.descripcion && <small>{plataforma.descripcion}</small>}</div><span>↗</span></a>)}</div></div>
+          <div className="plataformas-group"><h3><SolidarityIcon name="check" /> Oficiales</h3><div className="plataformas-list">{(plataformas?.oficiales ?? []).map((plataforma) => <a key={plataforma.nombre} href={plataforma.url} target="_blank" rel="noreferrer"><i className="plataforma-icon"><SolidarityIcon name={platformIcon(plataforma)} /></i><div><strong>{plataforma.nombre}</strong>{plataforma.descripcion && <small>{plataforma.descripcion}</small>}</div><span>↗</span></a>)}</div></div>
         </div>
         {!plataformas && <p className="shell alert-empty">Cargando plataformas…</p>}
       </section>

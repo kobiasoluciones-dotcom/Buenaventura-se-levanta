@@ -48,3 +48,37 @@ frontend solo evita una pantalla vacía si el API está temporalmente fuera de l
 - Cualquier cambio de contrato debe conservar o actualizar simultáneamente:
   rutas del API, panel, migraciones de Supabase, tipos/normalizadores del frontend
   y documentación.
+
+---
+
+## Reglas de Kobia Inteligencia Ancestral S.A.S
+
+Esto lo leen Antigravity (agente nativo) y Codex CLI en este repositorio — equivalente a lo que `CLAUDE.md` ya es para Claude Code, si existe uno en esta carpeta.
+
+### Por qué existe Kobia
+
+Lee `D:\Documentos\KobiaSoluciones\FILOSOFIA.md` antes de decisiones de diseño o producto. Resumen: *"No es tecnología. Es dignidad."* — se sirve al emprendedor de la economía popular colombiana. Dos pruebas: **el principio de los 10 segundos** y **la pregunta de la dignidad** (¿esto dignifica o complica?).
+
+### Reglas de Oro y políticas corporativas
+
+Lee `D:\Documentos\KobiaSoluciones\POLITICAS_DESARROLLO_CORPORATIVAS.md` (11 Reglas de Oro) y, antes de cualquier cambio visual, `D:\Documentos\KobiaSoluciones\KOBIA_BRAND_GUIDE.md`.
+
+### Este proyecto específico — riesgo real
+
+"Buenaventura SE LEVANTA" es un portal de ayuda tras un sismo — maneja datos de personas afectadas por un desastre real, y **el repo (`Buenaventura-se-levanta`) es público**. Doble cuidado: nunca exponer un dato personal/sensible en el frontend público ni en un commit; verificar dos veces antes de tocar `supabase/` o cualquier ruta que mueva datos de personas reales.
+
+### Trabajas junto a otros dos cerebros
+
+Esquema de tres modelos, cada uno con una franja donde es claramente mejor (detalle completo en `~/.claude/CLAUDE.md`, cerebro global de Claude Code en esta máquina): **Claude Code** conduce; **Codex** revisa (nunca auto-revisión), hace revisión adversarial, rescata tras intentos fallidos, y genera imágenes/diseño alineadas con `KOBIA_BRAND_GUIDE.md`; **Antigravity** (si eres tú leyendo esto) cubre multimodal real — video, audio, PDFs grandes, escaneo de repos — no revisión de código, para no triplicar el trabajo de Codex. Delegar solo cuando el resultado sale mejor, más correcto o más rápido así.
+
+### Mapa de proyectos Kobia
+
+Tabla completa verificada 2026-09-27 en `D:\Documentos\KobiaSoluciones\CLAUDE.md`.
+
+<!-- KOBIA:DESARROLLO-GLOBAL:INICIO -->
+## Desarrollo con suscripciones — regla común
+
+Leer `D:/Documentos/KobiaSoluciones/POLITICAS_DESARROLLO_CORPORATIVAS.md`, §15. Consultar `CATALOGO_KOBIA.md` antes de crear recursos; operación bajo demanda en `DESARROLLO_SUSCRIPCIONES.md` del mismo directorio. Mantener las instrucciones, pruebas obligatorias y zonas de riesgo propias de este proyecto.
+
+Contexto breve y detalle por módulos; reutilizar mapas y evidencia válida. No repetir revisiones sin bloqueante concreto ni suites completas por rutina. Medir consumo observable, tiempo, reintentos y calidad antes de afirmar ahorro. El freno único es global en Claude Code; no bloquea herramientas de Codex o Antigravity. Estas reglas de desarrollo no cambian las API de la aplicación. No hacer commit, push ni despliegue sin instrucción.
+<!-- KOBIA:DESARROLLO-GLOBAL:FIN -->

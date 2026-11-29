@@ -6,3 +6,4 @@ node_modules/
 transformed_doc/
 .DS_Store
 *.log
+.claude/.visual-skill-sessions/
